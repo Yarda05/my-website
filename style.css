@@ -1,0 +1,781 @@
+/* Import fontů */
+@font-face {
+    font-family: 'Roboto';
+    src: url('fonts/Roboto-Regular.woff2') format('woff2'),
+         url('fonts/Roboto-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('fonts/Roboto-Bold.woff2') format('woff2'),
+         url('fonts/Roboto-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+
+/* Deklarované proměnné pro barvy */
+:root {
+    --header-bg-color: #40E0D0;
+    --header-color: #0b0b15;
+    --text-color: #555555;
+    --form-color: #bbbbbb;
+    --separator-color: #eeeeee;
+    --bg-color: #f7f7ff
+
+}
+
+
+/* Pomocný kontejner pro sekce - zarovnání a flexibilní okraje */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 4vw;
+    width: 100%;
+}
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.5;
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+
+}
+
+img {
+    max-width: 100%; /* Obrázek nikdy nepřeleze šířku svého rodiče */
+    height: auto;    /* Zachová správný poměr stran */
+    display: block;
+}
+
+
+/* Úprava nadpisů 2. úrovně */
+h2 {
+    margin-left: 1em;
+    color: var(--header-color);
+}
+
+.header-circle { /* Barevný průhledný puntík u nadpisu */
+    background-color: var(--header-bg-color) ;
+    opacity: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    position: relative;
+    top: 30px;
+    left: 15px;
+}
+
+.divider {
+    width: 100%;
+    height: 20px;   
+    background-repeat: repeat-x; /* Opakování vlnky vodorovně */
+    background-position: center;
+    background-color: var(--bg-color);
+}
+
+
+/* Main grid */
+.main-grid {
+    display: grid;
+    grid-template-rows: repeat(8, auto);
+    margin: 0; /* Toto vycentruje web a vyřeší tu mezeru vlevo */
+    width: 100%;
+}
+.main-grid__item * {
+    margin-top: 0;
+}
+.main-grid__item--header {
+    grid-row: 1;
+}
+
+/* Hlavička stránky */
+header{
+    padding-top: 1em;
+}
+h1 {
+    color: var(--header-color);
+    font-weight: 900;
+    font-size: 80px;
+    min-width: 410px;
+    margin-top: 0;
+    line-height: 1;
+
+}
+.job-title{
+    color: var(--header-bg-color);
+    font-weight: 800;
+    margin: 0;
+}
+.greeting {
+    color: var(--header-color);
+    font-weight: 600;
+    margin-top: 0;      
+    margin-bottom: 0.2em;
+}
+.description {
+    color: var(--text-color);
+    margin: 1em 0;
+    max-width: 400px;
+}
+nav ul{
+        list-style-type: none;
+    }
+a:link {
+        text-decoration: none;
+    }
+
+/* Sekce Biography */
+
+.biography-flex__item--image {
+    max-width: 300px;
+    text-align: center;
+    margin: 1em 0;
+}
+.biography-flex__item--image h3{
+    color: var(--header-color);
+    font-weight: 800;
+    font-size: 40px;
+}
+.biography-flex__item--image p{
+        color: var(--header-bg-color);   
+    }
+.biography-flex__item--biography h2 {
+    font-weight: 800;
+}
+.biography-flex__item--biography p {
+    color: var(--text-color);
+    padding: 1em 0;
+}
+.main-grid__item--biography img {
+    background-color: var(--header-bg-color);
+    border-radius: 50%;
+    margin-bottom: 1em;
+}
+
+
+
+/* Kartičky sekce what i do? */
+.wid-flex__item {
+    margin: 1em;
+    display: flex;
+}
+
+.wid-flex__item article { /* Vnitřek kartičky */
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 15px;     
+    position: relative;        
+    overflow: hidden;          
+    padding: 150px 40px 50px 40px; 
+    width: 100%; 
+
+}
+
+.background-circle { /* Kruh v rohu */
+    position: absolute;
+    top: -60px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background-color: var(--header-bg-color);
+    border-radius: 100px; 
+    z-index: 1;
+}
+
+.wid-flex__item article img { /* Piktogram */
+    position: absolute;
+    top: 20px; 
+    left: 20px; 
+    width: 75px; 
+    height: auto;
+    z-index: 2;  
+}
+
+.wid-flex__item article h3 { /* Nadpis Web Design */
+    margin: 0 0 15px 0;
+    font-size: 1.5em;
+    font-weight: 700; /* Roboto Bold */
+    color: var(--header-color);
+}
+
+.wid-flex__item article p { /* Text pod nadpisem */
+    color: var(--text-color);     
+}
+
+/* Kartičky sekce awards */
+.main-grid__item--awards article {
+    background-color: white;
+    margin: 1em;
+    border-radius: 15px;
+}
+.main-grid__item--awards p {
+    padding: 1em;
+    color: var(--text-color);
+}
+.main-grid__item--awards img {
+    padding: 1em;
+}
+
+/* Kartičky sekce portfolio */
+.portfolio--grid__item hgroup {
+    padding: 1em 0;
+}
+.portfolio--grid__item h3 {
+    color: var(--header-color);
+    font-weight: 800;
+}
+.portfolio--grid__item p {
+    color: var(--text-color);
+}
+.portfolio--grid__item img {
+    margin-top: 1em;
+}
+
+
+/* Sekce Experience */
+.main-grid__item--expcerience article {
+    background-color: var(--bg-color);
+    margin: 1em;
+    padding: 1em;
+    border-radius: 20px;
+
+}
+.main-grid__item--expcerience p {
+    color: var(--text-color);
+}
+.main-grid__item--expcerience h3 , .main-grid__item--expcerience h2{
+    color: var(--header-color);
+    font-weight: 800;
+}
+.label--full-time {
+    background-color: var(--header-bg-color);
+    color: white;
+    padding: 5px;
+    border-radius: 0.3em;
+    max-width: 75px;
+}
+.label--part-time {
+    background-color: rgb(56, 56, 56);
+    color: white;
+    padding: 5px;
+    border-radius: 0.3em;
+    max-width: 80px;
+
+}
+.experience-time {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+}
+.experience-content h3{ 
+    padding-bottom: 1em;
+}
+
+/* Sekce kontakt */
+.main-grid__item--contact {
+    padding: 1em;
+}
+.main-grid__item--contact h3{ 
+    margin: 1em 0 1em 0; 
+    font-weight: 800;
+}
+.main-grid__item--contact h2 {
+    font-weight: 800;
+}
+.main-grid__item--contact p {
+    color: var(--text-color);
+    margin-bottom: 1em;
+}
+.contact_info {
+    display: flex;
+    align-items: center;    
+    gap: 1em;
+}
+.contact_info img {
+    width: 30px;
+}
+.contact_info p {
+    color: var(--header-color);
+    font-weight: 800;
+    padding-top: 10px;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em; /* Mezera mezi řádky */
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dva sloupce vedle sebe */
+    gap: 15px;
+}
+input, textarea {
+    padding: 15px;
+}
+button {
+    background-color: black; /* Téměř černá */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    width: fit-content;
+    margin-top: 1em;
+}
+
+.map-wrapper {
+    margin-top: 1em;
+}
+
+.map-wrapper iframe {
+    filter: grayscale(100%) contrast(1.1) opacity(0.8);
+}
+
+/* Footer */
+footer img{
+    width: 25px;
+}
+footer p {
+    color: var(--text-color);
+}
+
+
+
+
+/* Small zarizeni media  */
+@media (min-width: 360px) and (max-width: 559px) { 
+    .header-flex__item--img { /* Layout hlavičky a navigace */
+        display: none;
+    }
+    ul {
+    list-style: none;
+    padding: 0;
+    margin: 2em 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em; 
+    justify-content: center; 
+    }
+
+    ul li {
+    background-color: var(--header-bg-color);
+    border-radius: 0.3em; 
+    flex: 1 1 calc(33.333% - 1em); 
+    text-align: center;
+    }
+
+    ul li a {
+    display: block;
+    padding: 15px 10px;
+    color: #000; 
+    text-decoration: none; 
+    }
+
+    .wid-box { /* Úprava kartiček v sekci what i do? */
+        display: flex;
+        flex-direction: column;
+}
+
+    .portfolio--grid { /* Grid sekce portfolio */
+        display: grid;
+        grid-template-rows: repeat(6,auto);
+    }
+
+    .biography-box { /* Flex sekce biography */
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .main-grid__item--awards article { /* Flex awards kartiček */
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .main-grid__item--expcerience article {
+        display: flex;
+        flex-direction: column;
+        gap: 2em;
+    }
+
+    /* Patička */
+    footer div {
+        display: flex;
+        gap: 1em;
+        margin-left: 4em;
+
+    }
+    footer {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+
+/* Střední zařízení */
+@media (min-width: 560px) and (max-width:959px) {
+    .header-flex__item--img {
+        display: none;
+    }
+    ul {
+    list-style: none;
+    padding: 0;
+    margin: 2em 0;
+    display: flex;
+    gap: 1em;
+    }
+    ul li a {
+    color: var(--text-color); 
+    padding-bottom: 10px;
+    }
+    a:hover {
+        border-bottom: 3px var(--header-bg-color) solid;
+        padding-bottom: 10px;
+    }
+
+
+    .wid-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .portfolio--grid {
+        display: grid;
+        grid-template-rows: repeat(3,auto);
+        grid-template-columns: auto auto;
+        gap: 1em;
+        margin: 1em 1em 1em 1em;
+    }
+    .portfolio--grid__item--1 {
+        grid-column: 1;
+    }
+
+    .biography-box {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .main-grid__item--awards article {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;   
+     
+    }
+    .awards-flex {
+        display: flex;
+        justify-content: center;
+    }
+
+    .main-grid__item--expcerience article {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        gap: 2em;
+    }
+    .experience-time {
+        flex: 0 0 100px;
+    }
+    .experience-content{
+        flex: 1;
+        border-left: 1px solid lightgray;
+        padding-left: 30px;
+    }
+    /* Patička */
+    footer div{
+        display: flex;
+        gap: 1em;
+    }
+    footer{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+    }
+}
+
+
+/* Velké zařízení */
+@media (min-width: 960px) and (max-width:1199px) {
+       .header-box {
+        display: flex;
+        align-items: center;  
+        justify-content: center;
+    }
+    .header-flex__item--title {
+        flex: 1 1 80%;
+    }
+    .circle-bg{
+        background-color: var(--header-bg-color);
+        width: 100vw;  /* Velikost podle šířky okna */
+        height: 80vw;
+        border-radius: 60%;
+        position: absolute;
+        top: -20vw;   /* Posunutí nahoru */
+        right: -55vw; /* Posunutí doprava "ven" z obrazovky */
+        z-index: -1;  /* Aby byl kruh za textem a avatarem */
+}
+   
+
+    ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1em;
+    }
+    ul li a {
+    color: var(--text-color); 
+    }
+    a:hover {
+        border-bottom: 3px var(--header-bg-color) solid;
+        padding-bottom: 10px;
+    }
+
+
+    .wid-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    .wid-box{ /* Úprava kartiček v sekci what i do? */
+        display: flex;
+        flex-direction: row;
+    }
+    .wid-box article {
+        padding: 170px 40px 30px 40px; 
+    }
+
+    .portfolio--grid {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-template-columns: repeat(3,auto);
+        gap: 1em;
+        margin: 1em 1em 1em 1em;
+    }
+    .portfolio--grid__item--1 {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    
+    .biography-box {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 4vw;
+    }
+    
+    .biography-flex__item--image {
+        flex: 0 0 300px; /* Pevnější šířka pro sloupec s fotkou a jménem */
+        text-align: center;
+    }
+
+    .biography-flex__item--text {
+        flex: 1; /* Text zabere zbytek místa */
+    }
+
+    .main-grid__item--awards article {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;   
+     
+    }
+    .awards-flex {
+        display: flex;
+        justify-content: center;
+    }
+        .main-grid__item--expcerience article {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        gap: 2em;
+    }
+    .experience-time {
+        flex: 0 0 100px;
+    }
+    .experience-content{
+        flex: 1;
+        border-left: 1px solid lightgray;
+        padding-left: 30px;
+    }
+
+    .container_box {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Dva stejné sloupce */
+        gap: 1em; /* Mezera mezi sloupci a řádky */
+    }
+
+    .contact_info {
+        margin-bottom: 1em;
+    }
+
+    .map-wrapper {
+grid-column: 1 / 3;}
+
+    /* Patička */
+    footer div{
+        display: flex;
+        gap: 1em;
+        margin-left: 1em;
+    }
+    footer{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+    }
+
+    }
+/* XL zařízení */
+@media (min-width: 1200px) {
+    .header-box {
+        display: flex;
+        align-items: center;  
+        justify-content: center;
+    }
+    .header-flex__item--title {
+        flex: 1 1 80%;
+    }
+    .circle-bg{
+        background-color: var(--header-bg-color);
+        width: 100vw;  /* Velikost podle šířky okna */
+        height: 80vw;
+        border-radius: 60%;
+        position: absolute;
+        top: -25vw;   /* Posunutí nahoru */
+        right: -55vw; /* Posunutí doprava "ven" z obrazovky */
+        z-index: -1;  /* Aby byl kruh za textem a avatarem */
+}
+   
+    ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1em;
+    }
+    ul li a {
+    color: var(--text-color); 
+    }
+    a:hover {
+        border-bottom: 3px var(--header-bg-color) solid;
+        padding-bottom: 10px;
+    }
+
+
+    .wid-box{ /* Úprava kartiček v sekci what i do? */
+        display: flex;
+        flex-direction: row;
+    }
+    .wid-box article {
+        padding: 170px 40px 30px 40px; 
+    }
+
+    .portfolio--grid {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-template-columns: repeat(3,auto);
+        gap: 1em;
+        margin: 1em 1em 1em 1em;
+    }
+    .portfolio--grid__item--1 {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .biography-box {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 4vw;
+    }
+    
+    .biography-flex__item--image {
+        flex: 0 0 300px; /* Pevnější šířka pro sloupec s fotkou a jménem */
+        text-align: center;
+    }
+
+    .biography-flex__item--text {
+        flex: 1; /* Text zabere zbytek místa */
+    }
+
+    .main-grid__item--awards article {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;   
+     
+    }
+    .awards-flex {
+        display: flex;
+        justify-content: center;
+    }
+        .main-grid__item--expcerience article {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        gap: 2em;
+    }
+    .experience-time {
+        flex: 0 0 100px;
+    }
+    .experience-content{
+        flex: 1;
+        border-left: 1px solid lightgray;
+        padding-left: 30px;
+    }
+.container_box {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dva stejné sloupce */
+    gap: 1em; /* Mezera mezi sloupci a řádky */
+}
+
+/* Kontaktní údaje (ikona + text vedle sebe) */
+.contact_info {
+    margin-bottom: 1em;
+}
+
+.map-wrapper {
+    grid-column: 1 / 3;
+}
+    /* Patička */
+    footer div{
+        display: flex;
+        gap: 1em;
+        margin-left: 1em;
+        margin-left: 1em;
+
+    }
+    footer{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+    }
+}
+
+/* Barva pozadí */
+.main-grid__item--biography, .main-grid__item--whatido, .main-grid__item--awards, .main-grid__item--contact {
+    background-color: var(--bg-color);
+}
